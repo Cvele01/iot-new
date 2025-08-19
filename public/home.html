@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dodaj Novi IoT Projekat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #667eea;
+        }
+
+        .nav-user {
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        main {
+            display: grid;
+            gap: 30px;
+            grid-template-columns: 1fr;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .form-section form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .success {
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .warning {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .info {
+            background: #dbeafe;
+            color: #1e3a8a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .deadline-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .status-dot.open {
+            background: #10b981;
+        }
+
+        .status-dot.closing {
+            background: #f59e0b;
+        }
+
+        .status-dot.closed {
+            background: #ef4444;
+        }
+
+        .form-disabled {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">IoT Platforma</a>
+            <ul class="nav-menu">
+                <li><a href="#">Početna</a></li>
+                <li><a href="#" class="active">Moji Projekti</a></li>
+                <li><a href="/gallery">Galerija</a></li>
+                <li><a href="/deadlines">Rokovi</a></li>
+                <li><a href="#">Profil</a></li>
+            </ul>
+            <div class="nav-user">
+                Dobrodošli, korisniče!
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Dodaj Novi IoT Projekat</h1>
+            <p>Unesite detalje o vašem IoT projektu i podelite ga sa zajednicom</p>
+        </header>
+
+        <main>
+            <!-- Status prijava -->
+            <section>
+                <div class="deadline-status" id="deadlineStatus">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span id="statusText">Proverava status prijava...</span>
+                </div>
+                <div id="deadlineInfo" class="info" style="display: none;"></div>
+            </section>
+
+            <section class="form-section">
+                <h2>Detalji Projekta</h2>
+                <form id="projectForm">
+                    <div class="input-group">
+                        <label for="naziv">Naziv projekta *</label>
+                        <input type="text" id="naziv" name="naziv" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="opis">Opis projekta</label>
+                        <textarea id="opis" name="opis" placeholder="Opišite vaš IoT projekat..."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="tehnologije">Korišćene tehnologije</label>
+                        <input type="text" id="tehnologije" name="tehnologije"
+                            placeholder="Arduino, Raspberry Pi, sensors, WiFi...">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ciljevi">Ciljevi projekta</label>
+                        <textarea id="ciljevi" name="ciljevi"
+                            placeholder="Koje probleme rešava vaš projekat?"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="plan_rada">Plan rada</label>
+                        <textarea id="plan_rada" name="plan_rada"
+                            placeholder="Opišite korake implementacije..."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fileInput">Fajl</label>
+                        <input type="file" id="fileInput" name="files" multiple />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="userId">Korisnik (ID)</label>
+                        <input type="number" id="user_id" name="user_id" placeholder="npr. 1" />
+                    </div>
+
+                    <button type="submit" id="submitButton">Dodaj Projekat</button>
+                </form>
+
+                <div class="success" id="successMessage">
+                    Projekat je uspešno dodat!
+                </div>
+                <div class="error" id="errorMessage">
+                    Greška pri dodavanju projekta. Pokušajte ponovo.
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Simulacija user_id - u realnoj aplikaciji bi se uzimao iz sesije/tokena
+        function getCurrentUser() {
+            const userData = localStorage.getItem('user');
+            if (!userData) {
+                alert('Niste ulogovani!');
+                window.location.href = '/';
+                return null;
+            }
+            return JSON.parse(userData);
+        }
+
+        // DOM elementi
+        const statusDot = document.getElementById('statusDot');
+        const statusText = document.getElementById('statusText');
+        const deadlineInfo = document.getElementById('deadlineInfo');
+        const projectForm = document.getElementById('projectForm');
+        const submitButton = document.getElementById('submitButton');
+
+        const fileInput = document.getElementById('fileInput');
+
+        // Proveri da li je korisnik ulogovan pri učitavanju stranice
+        const currentUser = getCurrentUser();
+        if (currentUser) {
+            document.querySelector('.nav-user').textContent = `Dobrodošli, ${currentUser.name}!`;
+        }
+
+        // Proveri status rokova
+        async function checkRegistrationStatus() {
+            try {
+                const response = await fetch('/api/registration-status');
+                const status = await response.json();
+
+                if (response.ok) {
+                    updateRegistrationStatus(status);
+                } else {
+                    throw new Error(status.error || 'Greška pri proveri statusa');
+                }
+            } catch (error) {
+                console.error('Error checking registration status:', error);
+                statusDot.className = 'status-dot closed';
+                statusText.textContent = 'Greška pri proveri statusa prijava';
+                disableForm();
+            }
+        }
+
+        // Ažuriraj status prijava
+        function updateRegistrationStatus(status) {
+            const { isOpen, message, deadline, daysLeft } = status;
+
+            if (isOpen) {
+                statusDot.className = daysLeft <= 3 ? 'status-dot closing' : 'status-dot open';
+                statusText.textContent = message;
+                enableForm();
+
+                if (deadline) {
+                    deadlineInfo.innerHTML = `
+                        📅 Prijave su otvorene do: <strong>${new Date(deadline).toLocaleString('sr-RS')}</strong><br>
+                        ⏰ Preostalo vreme: <strong>${daysLeft} dana</strong>
+                    `;
+                    deadlineInfo.style.display = 'block';
+                }
+            } else {
+                statusDot.className = 'status-dot closed';
+                statusText.textContent = message;
+                disableForm();
+                deadlineInfo.style.display = 'none';
+            }
+        }
+
+        // Onemogući formu
+        function disableForm() {
+            projectForm.classList.add('form-disabled');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Prijave su zatvorene';
+        }
+
+        // Omogući formu
+        function enableForm() {
+            projectForm.classList.remove('form-disabled');
+            submitButton.disabled = false;
+            submitButton.textContent = 'Dodaj Projekat';
+        }
+
+        // Submit form handler
+        document.getElementById('projectForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const user = getCurrentUser();
+            if (!user) return;
+
+            // Dodatna provera statusa pre slanja
+            try {
+                const statusResponse = await fetch('/api/registration-status');
+                const status = await statusResponse.json();
+
+                if (!status.isOpen) {
+                    document.getElementById('errorMessage').textContent = 'Prijave su trenutno zatvorene!';
+                    document.getElementById('errorMessage').style.display = 'block';
+                    return;
+                }
+            } catch (error) {
+                console.error('Error checking status before submit:', error);
+                document.getElementById('errorMessage').textContent = 'Greška pri proveri statusa prijava';
+                document.getElementById('errorMessage').style.display = 'block';
+                return;
+            }
+
+            const formData = new FormData(this);
+            
+            // const projectData = {
+            //     user_id: user.id,
+            //     naziv: formData.get('naziv'),
+            //     opis: formData.get('opis'),
+            //     tehnologije: formData.get('tehnologije'),
+            //     ciljevi: formData.get('ciljevi'),
+            //     plan_rada: formData.get('plan_rada'),
+            //     files: formData.get('files'),
+            // };
+
+            try {
+                const response = await fetch('/api/projects', {
+                    method: 'POST',
+                    // headers: {
+                    //     'Content-Type': 'application/json',
+                    // },
+                    // body: JSON.stringify(projectData)
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('successMessage').style.display = 'block';
+                    document.getElementById('errorMessage').style.display = 'none';
+                    this.reset();
+
+                    setTimeout(() => {
+                        document.getElementById('successMessage').style.display = 'none';
+                    }, 3000);
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (error) {
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('successMessage').style.display = 'none';
+                document.getElementById('errorMessage').textContent = 'Greška: ' + error.message;
+            }
+        });
+
+        // Inicijalizacija
+        document.addEventListener('DOMContentLoaded', () => {
+            checkRegistrationStatus();
+
+            // Periodicno ažuriranje statusa (svakih 5 minuta)
+            setInterval(checkRegistrationStatus, 3000);
+        });
+    </script>
+</body>
+
+</html>
